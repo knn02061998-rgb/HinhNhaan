@@ -9,8 +9,8 @@
 div:has(>#info),.lb{background:#ffffffe0;border-radius:14px;padding:4px 12px}
 #tc{width:92px;height:92px;border-radius:50%;border:8px solid #2fb457;background:#fff;font:800 36px/76px 'Be Vietnam Pro';text-align:center;flex:none}#sk{font-size:24px;height:80px;flex:1;background:#ee4b3e}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
-body{background:var(--bg);color:var(--ink);font:14px 'Be Vietnam Pro',sans-serif}
-#st{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center}
+body{background:#000;color:var(--ink);font:14px 'Be Vietnam Pro',sans-serif}
+#st{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;overflow:hidden}
 .a{position:absolute}button{font:600 14px 'Be Vietnam Pro',sans-serif;border:0;border-radius:10px;padding:8px 14px;background:#3567e8;color:#fff;cursor:pointer;margin:3px}
 button:disabled{opacity:.4;cursor:default}
 .c{width:112px;height:158px;border-radius:14px;background:var(--card);color:var(--ink);border:3px solid var(--k,#999);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;cursor:pointer;margin:0;flex:none}
@@ -142,6 +142,7 @@ $('sk').onclick=()=>{if(G&&G.on&&!G.busy)end()};
 setInterval(()=>{if(!G||!G.on||G.busy)return;G.t--;$('tc').textContent=G.t;$('tc').style.borderColor=G.t>10?'#2fb457':'#ee4b3e';if(G.t<=5&&G.t>0)sfx([990],.1,'square');if(!G.t){log(nm(me())+' hết giờ, mất lượt');sfx([400,250],.2);end()}},1000);
 const tree=(x,y)=>`<path d="M${x} ${y-90}l40 70h-80z M${x} ${y-55}l48 75h-96z" fill="#2fa45a"/><path d="M${x-7} ${y+20}h14v30h-14z" fill="#8a532c"/>`,cloud=(x,y)=>`<g fill="#fff"><circle cx="${x}" cy="${y}" r="34"/><circle cx="${x+42}" cy="${y-14}" r="46"/><circle cx="${x+90}" cy="${y}" r="32"/></g>`;
 const BG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#6fd0ff"/><stop offset="1" stop-color="#fff2c4"/></linearGradient></defs><path fill="url(#s)" d="M0 0h1600v900H0z"/><circle cx="1180" cy="130" r="75" fill="#ffd84a"/>${cloud(180,150)}${cloud(620,80)}${cloud(1380,260)}<path fill="#a9a4ee" d="M0 620L260 300L480 560L700 340L1000 620L1300 320L1600 600V900H0z"/><path fill="#8ddc75" d="M0 610Q350 470 760 620T1600 570V900H0z"/><path fill="#5cc85f" d="M0 760Q450 650 900 770T1600 730V900H0z"/>${tree(70,660)}${tree(160,700)}${tree(1450,650)}${tree(1540,690)}</svg>`;
-document.body.style.background=`url("data:image/svg+xml,${encodeURIComponent(BG)}") center/cover`;
-const fit=()=>{let w=innerWidth,h=innerHeight,v=h>w;$('st').style.transform=`translate(-50%,-50%) rotate(${v?90:0}deg) scale(${v?Math.min(h/1600,w/900):Math.min(w/1600,h/900)})`};onresize=fit;fit();setup();
+document.body.style.background=$('st').style.background=`var(--bg) url("data:image/svg+xml,${encodeURIComponent(BG)}") center/cover`;
+let rot=false;const rb=document.createElement('button');rb.style.cssText='position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10;min-height:44px;padding:8px 20px;margin:0';document.body.append(rb);
+const fit=()=>{let w=innerWidth,h=innerHeight,up=h>w,v=up&&rot,H=h,k=v?Math.min(H/1600,w/900):Math.min(w/1600,H/900);if(!up&&!document.fullscreenElement)rot=false;rb.hidden=!up||rot;rb.textContent='🔄 Xoay ngang';$('st').style.transform=`translate(-50%,-50%) rotate(${v?90:0}deg) scale(${k})`};rb.onclick=()=>{rot=true;fit();full()};document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)rot=false;fit()});onresize=fit;fit();setup();
 </script></body></html>
